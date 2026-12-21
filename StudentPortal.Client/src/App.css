@@ -1,0 +1,41 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+}
+
+.sidebar {
+    background: #172554;
+    min-height: 100vh;
+}
+
+.sidebar h4 {
+    font-weight: 700;
+}
+
+.main-content {
+    background: #f4f6fa;
+    min-height: 100vh;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+@media print {
+    .sidebar,
+    button,
+    .no-print {
+        display: none !important;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+}

@@ -1,0 +1,22 @@
+# React
+node_modules/
+dist/
+.env
+.env.*
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Development settings
+**/appsettings.Development.json
+
+# Logs
+*.log
+
+# Database files
+*.mdf
+*.ldf
