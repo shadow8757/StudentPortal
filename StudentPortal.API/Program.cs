@@ -91,7 +91,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowReactApp", policy =>
     {
         policy.WithOrigins(
-            "http://localhost:5173",
+            "https://studentportal-v8r1.onrender.com",
             "https://student-portal-navy.vercel.app"
         )
         .AllowAnyHeader()
@@ -115,7 +115,9 @@ app.UseAuthentication();
 
 // Authorization
 app.UseAuthorization();
+app.MapGet("/", () => "Welcome to StudentPortal API");
 
 app.MapControllers();
 
+app.MapGet("/", () => "Welcome to StudentPortal API");
 app.Run();
