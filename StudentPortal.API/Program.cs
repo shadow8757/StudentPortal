@@ -88,10 +88,9 @@ builder.Services.AddSwaggerGen(options =>
 // CORS Configuration
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowReactApp", policy =>
+    options.AddPolicy("AllowVercel", policy =>
     {
         policy.WithOrigins(
-            "https://studentportal-v8r1.onrender.com",
             "https://student-portal-navy.vercel.app"
         )
         .AllowAnyHeader()
@@ -101,23 +100,26 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Swagger enabled for deployment testing
+// Swagger
 app.UseSwagger();
 app.UseSwaggerUI();
 
+// HTTPS
 app.UseHttpsRedirection();
 
 // CORS
-app.UseCors("AllowReactApp");
+app.UseCors("AllowVercel");
 
 // Authentication
 app.UseAuthentication();
 
 // Authorization
 app.UseAuthorization();
+
+// Default API Route
 app.MapGet("/", () => "Welcome to StudentPortal API");
 
+// Controllers
 app.MapControllers();
 
-app.MapGet("/", () => "Welcome to StudentPortal API");
 app.Run();

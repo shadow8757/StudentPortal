@@ -2,9 +2,8 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "https://localhost:7108/api",
+    baseURL: "https://studentportal-v8r1.onrender.com/api",
 });
-
 // Automatically attach JWT token to every request
 API.interceptors.request.use(
     (config) => {
